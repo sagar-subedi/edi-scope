@@ -46,6 +46,9 @@ intellijPlatform {
             untilBuild = providers.gradleProperty("pluginUntilBuild").get()
         }
     }
+    publishing {
+        token = providers.environmentVariable("JETBRAINS_MARKETPLACE_TOKEN")
+    }
     buildSearchableOptions = false
 }
 
