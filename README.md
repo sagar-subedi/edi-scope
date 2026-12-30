@@ -1,4 +1,4 @@
-# EDI Lens for IntelliJ IDEA
+# EDI Scope for IntelliJ IDEA
 
 Read, format, inspect, validate, and preview **X12**, **HIPAA**, **UN/EDIFACT**, and **VDA** EDI documents directly inside JetBrains IDEs.
 
@@ -10,7 +10,7 @@ Read, format, inspect, validate, and preview **X12**, **HIPAA**, **UN/EDIFACT**,
   - **X12 / HIPAA**: dynamic delimiter detection from `ISA`, envelope/group/transaction hierarchy (`ISA..IEA`, `GS..GE`, `ST..SE`), loop nesting, and control count checks.
   - **UN/EDIFACT**: optional `UNA` service string advice header, `?` release/escape handling, composite elements, `UNB..UNZ`, `UNG..UNE`, `UNH..UNT`, and loop nesting.
   - **VDA**: fixed-width 128-character record slicing (`511–519` VDA 4905, `711–719` VDA 4913).
-- **Syntax highlighting & semantic coloring**: distinct customizable colors (under *Settings → Editor → Color Scheme → EDI Lens*) for segment tags, separators, terminators, comments, qualifiers, dates/times, numbers, and values.
+- **Syntax highlighting & semantic coloring**: distinct customizable colors (under *Settings → Editor → Color Scheme → EDI Scope*) for segment tags, separators, terminators, comments, qualifiers, dates/times, numbers, and values.
 - **Line comments**: `Ctrl+/` / `Cmd+/` toggle using `//`.
 - **Prettify & Minify**: format into one-segment-per-line with optional loop indentation (also wired to `Ctrl+Alt+L` Reformat Code), or compact into a single-line payload.
 
@@ -24,9 +24,9 @@ Read, format, inspect, validate, and preview **X12**, **HIPAA**, **UN/EDIFACT**,
 
 ### Navigation, Preview & Settings
 - **Structure View (`Alt+7`)**: Interchange → Group → Transaction → Loop → Segment → Element → Component with jump-to-source.
-- **EDI Lens Tool Window**: searchable sidebar explorer with toolbar actions and click-to-select navigation.
+- **EDI Scope Tool Window**: searchable sidebar explorer with toolbar actions and click-to-select navigation.
 - **Interactive HTML Preview & Export**: rich overview summary card, collapsible hierarchy, search filter, Expand/Collapse All, validation issue panel, JCEF browser rendering (with Swing fallback), Open in System Browser, and standalone HTML export.
-- **Settings (`Settings → Tools → EDI Lens`)**: configure trailing annotations, loop indentation, header action bar, loop annotations, hover docs, inlay hints, VDA field indexes, custom qualifier JSON overrides, and an optional external JSON schema directory (`<dir>/{x12,edifact,vda}/<release>.json`).
+- **Settings (`Settings → Tools → EDI Scope`)**: configure trailing annotations, loop indentation, header action bar, loop annotations, hover docs, inlay hints, VDA field indexes, custom qualifier JSON overrides, and an optional external JSON schema directory (`<dir>/{x12,edifact,vda}/<release>.json`).
 
 ## Building
 
@@ -40,4 +40,4 @@ Read, format, inspect, validate, and preview **X12**, **HIPAA**, **UN/EDIFACT**,
 
 ## License Note on Schemas
 
-EDI Lens ships with original, concise starter schemas for common X12, EDIFACT, and VDA segments, qualifiers, and message descriptors. No third-party restricted schema bundles are included. Users may supply additional full release definitions via *Settings → Tools → EDI Lens → External schema directory*.
+EDI Scope ships with original, concise starter schemas for common X12, EDIFACT, and VDA segments, qualifiers, and message descriptors. No third-party restricted schema bundles are included. Users may supply additional full release definitions via *Settings → Tools → EDI Scope → External schema directory*.

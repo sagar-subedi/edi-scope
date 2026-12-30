@@ -1,12 +1,12 @@
 <idea-plugin>
-    <id>com.edilens</id>
-    <name>EDI Lens</name>
+    <id>com.ediscope</id>
+    <name>EDI Scope</name>
     <version>1.0.0</version>
     <idea-version since-build="243" until-build="253.*"/>
-    <vendor email="sagarsubedi01@gmail.com" url="https://github.com/sagar-subedi/edi-lens">EDI Lens</vendor>
+    <vendor email="sagarsubedi01@gmail.com" url="https://github.com/sagar-subedi/edi-scope">EDI Scope</vendor>
 
     <description><![CDATA[
-        <p><strong>EDI Lens</strong> makes ANSI X12, HIPAA, UN/EDIFACT, and VDA files readable,
+        <p><strong>EDI Scope</strong> makes ANSI X12, HIPAA, UN/EDIFACT, and VDA files readable,
         navigable, and easier to troubleshoot directly inside JetBrains IDEs.</p>
 
         <h3>Key Features</h3>
@@ -17,11 +17,11 @@
             <li><b>Inline assistance</b>: segment name and qualifier inlay hints, trailing end-of-line summaries, loop header annotations, visual loop indentation, VDA positional field indexes, hover documentation, code completion, and code folding.</li>
             <li><b>Formatting &amp; commenting</b>: Prettify (with optional loop indentation and <code>Ctrl+Alt+L</code> integration), Minify (single-line payload), and <code>//</code> line comments.</li>
             <li><b>Structure View, Explorer &amp; HTML Preview</b>: native Structure View (<code>Alt+7</code>), searchable right-side tool window, interactive HTML preview (JCEF with Swing fallback), and standalone HTML export.</li>
-            <li><b>Extensible schemas</b>: includes concise starter definitions for common X12, EDIFACT, and VDA segments/qualifiers. Load additional full release definitions via an external JSON schema directory in <i>Settings &rarr; Tools &rarr; EDI Lens</i>.</li>
+            <li><b>Extensible schemas</b>: includes concise starter definitions for common X12, EDIFACT, and VDA segments/qualifiers. Load additional full release definitions via an external JSON schema directory in <i>Settings &rarr; Tools &rarr; EDI Scope</i>.</li>
         </ul>
 
         <p><i>Supported file extensions:</i> <code>.edi</code>, <code>.x12</code>, <code>.ansi</code>, <code>.edifact</code>, <code>.vda</code>, <code>.VDA</code>, plus header auto-detection for <code>ISA</code>, <code>UNA:</code>, <code>UNB+</code>, <code>UNH+</code>, <code>511</code>, and <code>711</code>.</p>
-        <p><i>Note:</i> EDI Lens is an independent tool and is not affiliated with or endorsed by ASC X12, UN/CEFACT, or VDA.</p>
+        <p><i>Note:</i> EDI Scope is an independent tool and is not affiliated with or endorsed by ASC X12, UN/CEFACT, or VDA.</p>
     ]]></description>
 
     <change-notes><![CDATA[
@@ -30,7 +30,7 @@
             <li>Initial release with X12/HIPAA, UN/EDIFACT, and VDA parsing.</li>
             <li>Syntax highlighting, semantic coloring, folding, completion, hover documentation, and <code>//</code> line commenting.</li>
             <li>Prettify, Minify, diagnostics with custom-qualifier quick fixes, inlay hints, trailing summaries, loop annotations, and visual loop indentation.</li>
-            <li>Structure View, searchable EDI Lens Explorer tool window, interactive HTML preview, standalone HTML export, and Settings UI with external JSON schema support.</li>
+            <li>Structure View, searchable EDI Scope Explorer tool window, interactive HTML preview, standalone HTML export, and Settings UI with external JSON schema support.</li>
         </ul>
     ]]></change-notes>
 
@@ -39,70 +39,70 @@
     <extensions defaultExtensionNs="com.intellij">
         <!-- File type & dialect auto-detection -->
         <fileType
-                name="EDI Lens File"
-                implementationClass="com.edilens.lang.EdiLensFileType"
+                name="EDI Scope File"
+                implementationClass="com.ediscope.lang.EdiScopeFileType"
                 fieldName="INSTANCE"
-                language="EdiLens"
+                language="EdiScope"
                 extensions="edi;x12;ansi;edifact;vda;VDA"/>
-        <fileTypeDetector implementation="com.edilens.lang.EdiLensFileTypeDetector"/>
+        <fileTypeDetector implementation="com.ediscope.lang.EdiScopeFileTypeDetector"/>
 
         <!-- Core language, syntax highlighting & semantic color scheme -->
-        <lang.parserDefinition language="EdiLens" implementationClass="com.edilens.lang.EdiLensParserDefinition"/>
-        <lang.syntaxHighlighterFactory language="EdiLens" implementationClass="com.edilens.lang.EdiLensSyntaxHighlighterFactory"/>
-        <colorSettingsPage implementation="com.edilens.lang.EdiLensColorSettingsPage"/>
-        <lang.commenter language="EdiLens" implementationClass="com.edilens.lang.EdiLensCommenter"/>
+        <lang.parserDefinition language="EdiScope" implementationClass="com.ediscope.lang.EdiScopeParserDefinition"/>
+        <lang.syntaxHighlighterFactory language="EdiScope" implementationClass="com.ediscope.lang.EdiScopeSyntaxHighlighterFactory"/>
+        <colorSettingsPage implementation="com.ediscope.lang.EdiScopeColorSettingsPage"/>
+        <lang.commenter language="EdiScope" implementationClass="com.ediscope.lang.EdiScopeCommenter"/>
 
         <!-- Editor assistance -->
-        <lang.foldingBuilder language="EdiLens" implementationClass="com.edilens.editor.EdiLensFoldingBuilder"/>
-        <completion.contributor language="EdiLens" implementationClass="com.edilens.editor.EdiLensCompletionContributor"/>
-        <externalAnnotator language="EdiLens" implementationClass="com.edilens.editor.EdiLensAnnotator"/>
-        <lang.documentationProvider language="EdiLens" implementationClass="com.edilens.editor.EdiLensDocumentationProvider"/>
-        <formattingService implementation="com.edilens.editor.EdiLensFormattingService"/>
-        <editorFactoryListener implementation="com.edilens.editor.EdiLensInlayManager"/>
-        <editorNotificationProvider implementation="com.edilens.editor.EdiLensHeaderBarProvider"/>
+        <lang.foldingBuilder language="EdiScope" implementationClass="com.ediscope.editor.EdiScopeFoldingBuilder"/>
+        <completion.contributor language="EdiScope" implementationClass="com.ediscope.editor.EdiScopeCompletionContributor"/>
+        <externalAnnotator language="EdiScope" implementationClass="com.ediscope.editor.EdiScopeAnnotator"/>
+        <lang.documentationProvider language="EdiScope" implementationClass="com.ediscope.editor.EdiScopeDocumentationProvider"/>
+        <formattingService implementation="com.ediscope.editor.EdiScopeFormattingService"/>
+        <editorFactoryListener implementation="com.ediscope.editor.EdiScopeInlayManager"/>
+        <editorNotificationProvider implementation="com.ediscope.editor.EdiScopeHeaderBarProvider"/>
 
         <!-- Navigation & tool window -->
-        <lang.psiStructureViewFactory language="EdiLens" implementationClass="com.edilens.ui.EdiLensStructureViewFactory"/>
+        <lang.psiStructureViewFactory language="EdiScope" implementationClass="com.ediscope.ui.EdiScopeStructureViewFactory"/>
         <toolWindow
-                id="EDI Lens"
+                id="EDI Scope"
                 anchor="right"
-                icon="/icons/ediLensToolWindow.svg"
-                factoryClass="com.edilens.ui.EdiLensToolWindowFactory"/>
+                icon="/icons/ediScopeToolWindow.svg"
+                factoryClass="com.ediscope.ui.EdiScopeToolWindowFactory"/>
 
         <!-- Settings & notifications -->
         <applicationConfigurable
                 parentId="tools"
-                id="com.edilens.settings"
-                displayName="EDI Lens"
-                instance="com.edilens.settings.EdiLensConfigurable"/>
-        <notificationGroup id="EDI Lens" displayType="BALLOON"/>
+                id="com.ediscope.settings"
+                displayName="EDI Scope"
+                instance="com.ediscope.settings.EdiScopeConfigurable"/>
+        <notificationGroup id="EDI Scope" displayType="BALLOON"/>
     </extensions>
 
     <actions>
-        <group id="EdiLens.ActionGroup" text="EDI Lens" popup="true" icon="/icons/ediLens.svg">
+        <group id="EdiScope.ActionGroup" text="EDI Scope" popup="true" icon="/icons/ediScope.svg">
             <add-to-group group-id="EditorPopupMenu" anchor="last"/>
             <add-to-group group-id="ToolsMenu" anchor="last"/>
-            <action id="EdiLens.Prettify" class="com.edilens.actions.PrettifyAction"
+            <action id="EdiScope.Prettify" class="com.ediscope.actions.PrettifyAction"
                     text="Prettify (Format with New Lines)"
                     description="Format EDI document with one segment per line and optional loop indentation"/>
-            <action id="EdiLens.Minify" class="com.edilens.actions.MinifyAction"
+            <action id="EdiScope.Minify" class="com.ediscope.actions.MinifyAction"
                     text="Minify (Single Line Payload)"
                     description="Compact EDI segments onto a single line without whitespace"/>
             <separator/>
-            <action id="EdiLens.Preview" class="com.edilens.actions.OpenPreviewAction"
+            <action id="EdiScope.Preview" class="com.ediscope.actions.OpenPreviewAction"
                     text="Open Interactive Preview"
                     description="Open structured HTML preview dialog for the current EDI document"/>
-            <action id="EdiLens.ExportHtml" class="com.edilens.actions.ExportPreviewHtmlAction"
+            <action id="EdiScope.ExportHtml" class="com.ediscope.actions.ExportPreviewHtmlAction"
                     text="Export Preview as HTML"
                     description="Save a standalone HTML preview report for the current EDI document"/>
             <separator/>
-            <action id="EdiLens.ToggleHints" class="com.edilens.actions.ToggleInlayHintsAction"
+            <action id="EdiScope.ToggleHints" class="com.ediscope.actions.ToggleInlayHintsAction"
                     text="Toggle Inlay Hints (Segment Names &amp; Qualifiers)"/>
-            <action id="EdiLens.ToggleLoopAnnotations" class="com.edilens.actions.ToggleLoopAnnotationsAction"
+            <action id="EdiScope.ToggleLoopAnnotations" class="com.ediscope.actions.ToggleLoopAnnotationsAction"
                     text="Toggle Loop Annotations"/>
-            <action id="EdiLens.ToggleLoopIndent" class="com.edilens.actions.ToggleLoopIndentAction"
+            <action id="EdiScope.ToggleLoopIndent" class="com.ediscope.actions.ToggleLoopIndentAction"
                     text="Toggle Loop Indentation"/>
-            <action id="EdiLens.ToggleVdaIndex" class="com.edilens.actions.ToggleElementIndexAction"
+            <action id="EdiScope.ToggleVdaIndex" class="com.ediscope.actions.ToggleElementIndexAction"
                     text="Toggle VDA Element Indexes"/>
         </group>
     </actions>

@@ -1,1 +1,1 @@
-rootProject.name = "edi-lens"
+rootProject.name = "edi-scope"

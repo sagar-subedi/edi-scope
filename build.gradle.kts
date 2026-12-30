@@ -38,7 +38,7 @@ dependencies {
 
 intellijPlatform {
     pluginConfiguration {
-        id = "com.edilens"
+        id = "com.ediscope"
         name = providers.gradleProperty("pluginName").get()
         version = providers.gradleProperty("pluginVersion").get()
         ideaVersion {
